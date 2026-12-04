@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, My Love</title>
+
+  <!-- Google Fonts for Editorial Luxury Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background Canvas for Stars, Floating Hearts & Confetti -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Background Music Player (Requires local music.mp3) -->
+  <audio id="bg-music" src="music.mp3" loop preload="metadata"></audio>
+  <button
+    id="music-toggle"
+    class="music-pill hidden"
+    aria-label="Toggle background music"
+    title="Play / Pause Music"
+  >
+    <span class="music-bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <span id="music-label">Play Music</span>
+  </button>
+
+  <!-- =========================================================
+       1. OPENING SCREEN (HERO CURTAIN)
+  ========================================================== -->
+  <section id="opening-screen" class="opening-screen">
+    <div class="opening-content">
+      <p class="eyebrow fade-in-up">A little piece of my heart, made just for you</p>
+      <h1 class="opening-title fade-in-up delay-1">Hey Beautiful ❤️</h1>
+      <button id="start-surprise-btn" class="btn-primary fade-in-up delay-2">
+        <span>You have a surprise waiting...</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN STORYTELLING EXPERIENCE (Revealed after button click)
+  ========================================================== -->
+  <main id="main-experience" class="main-experience hidden">
+    
+    <!-- 2. BIRTHDAY REVEAL -->
+    <section id="birthday-reveal" class="section reveal-section">
+      <div class="container text-center">
+        <!-- CUSTOMIZE: Her Birthday Date -->
+        <span class="date-badge reveal-on-scroll">December 4, 2026</span>
+        
+        <h2 class="reveal-subtitle reveal-on-scroll">
+          Happy Birthday, My Favourite Person ❤️
+        </h2>
+
+        <!-- CUSTOMIZE: Her Name -->
+        <h1 class="her-name reveal-on-scroll" id="her-name-display">
+          [Her Name]
+        </h1>
+
+        <p class="reveal-lead reveal-on-scroll">
+          Today the universe celebrates the day you arrived and quietly made everything brighter, softer, and infinitely more meaningful.
+        </p>
+
+        <div class="scroll-cue reveal-on-scroll">
+          <span>Scroll down to open your story</span>
+          <div class="scroll-line"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. OUR MEMORIES (PHOTO GALLERY) -->
+    <section id="memories" class="section">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-tag">Chapter I</span>
+          <h2 class="section-title">Moments Frozen in Time</h2>
+          <p class="section-desc">
+            Every photograph holds a laugh, a quiet glance, or a memory I never want to let go of.
+          </p>
+        </div>
+
+        <!-- CUSTOMIZE: Replace image paths (images/photo1.jpg etc.) and captions -->
+        <div class="gallery-grid">
+          <figure class="memory-card reveal-on-scroll">
+            <div class="memory-img-wrap">
+              <img
+                src="images/photo1.jpg"
+                onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80'"
+                alt="Memory 1"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="memory-caption">
+              <span class="memory-date">01</span>
+              <p>Where it all quietly began—and my favorite chapter started.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="memory-card reveal-on-scroll">
+            <div class="memory-img-wrap">
+              <img
+                src="images/photo2.jpg"
+                onerror="this.src='https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80'"
+                alt="Memory 2"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="memory-caption">
+              <span class="memory-date">02</span>
+              <p>That smile that effortlessly fixes even my hardest days.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="memory-card reveal-on-scroll">
+            <div class="memory-img-wrap">
+              <img
+                src="images/photo3.jpg"
+                onerror="this.src='https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80'"
+                alt="Memory 3"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="memory-caption">
+              <span class="memory-date">03</span>
+              <p>Late night conversations where time completely disappeared.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="memory-card reveal-on-scroll">
+            <div class="memory-img-wrap">
+              <img
+                src="images/photo4.jpg"
+                onerror="this.src='https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=800&q=80'"
+                alt="Memory 4"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="memory-caption">
+              <span class="memory-date">04</span>
+              <p>Every ordinary place feels like an adventure when I am with you.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="memory-card reveal-on-scroll">
+            <div class="memory-img-wrap">
+              <img
+                src="images/photo5.jpg"
+                onerror="this.src='https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80'"
+                alt="Memory 5"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="memory-caption">
+              <span class="memory-date">05</span>
+              <p>The way your eyes light up over the smallest, sweetest things.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="memory-card reveal-on-scroll">
+            <div class="memory-img-wrap">
+              <img
+                src="images/photo6.jpg"
+                onerror="this.src='https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=800&q=80'"
+                alt="Memory 6"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="memory-caption">
+              <span class="memory-date">06</span>
+              <p>Holding your hand still feels like coming home.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="memory-card reveal-on-scroll">
+            <div class="memory-img-wrap">
+              <img
+                src="images/photo7.jpg"
+                onerror="this.src='https://images.unsplash.com/photo-1494774157365-9e04c6720e47?auto=format&fit=crop&w=800&q=80'"
+                alt="Memory 7"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="memory-caption">
+              <span class="memory-date">07</span>
+              <p>Unfiltered laughter that I replay in my head all the time.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="memory-card reveal-on-scroll">
+            <div class="memory-img-wrap">
+              <img
+                src="images/photo8.jpg"
+                onerror="this.src='https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?auto=format&fit=crop&w=800&q=80'"
+                alt="Memory 8"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="memory-caption">
+              <span class="memory-date">08</span>
+              <p>Here is to every memory waiting for us in the year ahead.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. REASONS WHY YOU'RE SPECIAL -->
+    <section id="reasons" class="section">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-tag">Chapter II</span>
+          <h2 class="section-title">Why You Are So Special to Me</h2>
+          <p class="section-desc">
+            Tap each card to uncover a small truth about why you mean the world to me.
+          </p>
+        </div>
+
+        <!-- CUSTOMIZE: Edit the front titles and back messages for these 8 cards -->
+        <div class="reasons-grid">
+          <div class="reason-card reveal-on-scroll" tabindex="0" role="button" aria-pressed="false">
+            <div class="reason-inner">
+              <div class="reason-front">
+                <span class="reason-num">I</span>
+                <h3>Your Kindness</h3>
+                <span class="tap-hint">Tap to reveal</span>
+              </div>
+              <div class="reason-back">
+                <p>You care so deeply and effortlessly for the people around you—it makes the world a gentler place.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="reason-card reveal-on-scroll" tabindex="0" role="button" aria-pressed="false">
+            <div class="reason-inner">
+              <div class="reason-front">
+                <span class="reason-num">II</span>
+                <h3>Your Laugh</h3>
+                <span class="tap-hint">Tap to reveal</span>
+              </div>
+              <div class="reason-back">
+                <p>The sound of your genuine laughter is my absolute favorite melody in the entire world.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="reason-card reveal-on-scroll" tabindex="0" role="button" aria-pressed="false">
+            <div class="reason-inner">
+              <div class="reason-front">
+                <span class="reason-num">III</span>
+                <h3>Your Strength</h3>
+                <span class="tap-hint">Tap to reveal</span>
+              </div>
+              <div class="reason-back">
+                <p>Even when life gets overwhelming, you carry yourself with a grace and resilience I admire endlessly.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="reason-card reveal-on-scroll" tabindex="0" role="button" aria-pressed="false">
+            <div class="reason-inner">
+              <div class="reason-front">
+                <span class="reason-num">IV</span>
+                <h3>Our Quiet Moments</h3>
+                <span class="tap-hint">Tap to reveal</span>
+              </div>
+              <div class="reason-back">
+                <p>We don't even need words—just sitting beside you brings a peace I have never found anywhere else.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="reason-card reveal-on-scroll" tabindex="0" role="button" aria-pressed="false">
+            <div class="reason-inner">
+              <div class="reason-front">
+                <span class="reason-num">V</span>
+                <h3>How You Listen</h3>
+                <span class="tap-hint">Tap to reveal</span>
+              </div>
+              <div class="reason-back">
+                <p>You remember the smallest details I mention in passing, making me feel truly seen and understood.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="reason-card reveal-on-scroll" tabindex="0" role="button" aria-pressed="false">
+            <div class="reason-inner">
+              <div class="reason-front">
+                <span class="reason-num">VI</span>
+                <h3>Your Warmth</h3>
+                <span class="tap-hint">Tap to reveal</span>
+              </div>
+              <div class="reason-back">
+                <p>Being loved by you feels like sunlight after a long winter—steady, comforting, and real.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="reason-card reveal-on-scroll" tabindex="0" role="button" aria-pressed="false">
+            <div class="reason-inner">
+              <div class="reason-front">
+                <span class="reason-num">VII</span>
+                <h3>You Inspire Me</h3>
+                <span class="tap-hint">Tap to reveal</span>
+              </div>
+              <div class="reason-back">
+                <p>Loving you makes me want to be a better, kinder, and more thoughtful person every single day.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="reason-card reveal-on-scroll" tabindex="0" role="button" aria-pressed="false">
+            <div class="reason-inner">
+              <div class="reason-front">
+                <span class="reason-num">VIII</span>
+                <h3>Simply Being You</h3>
+                <span class="tap-hint">Tap to reveal</span>
+              </div>
+              <div class="reason-back">
+                <p>You never have to pretend with me. Every quirk, every mood, every side of you is my favorite.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. A PERSONAL LOVE LETTER (INTERACTIVE ENVELOPE) -->
+    <section id="love-letter" class="section">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-tag">Chapter III</span>
+          <h2 class="section-title">Words From My Heart</h2>
+          <p class="section-desc">
+            Tap the sealed envelope below to read what I wrote for you.
+          </p>
+        </div>
+
+        <div class="envelope-stage reveal-on-scroll">
+          <!-- Interactive Envelope -->
+          <div id="envelope-wrapper" class="envelope-wrapper" role="button" tabindex="0" aria-label="Open love letter">
+            <div class="envelope">
+              <div class="envelope-flap"></div>
+              <div class="envelope-pocket"></div>
+              <div class="wax-seal">
+                <span>♥</span>
+              </div>
+              <p class="envelope-label">For [Her Name]</p>
+            </div>
+          </div>
+
+          <!-- Letter Paper (Revealed when envelope opens) -->
+          <article id="letter-paper" class="letter-paper hidden" aria-live="polite">
+            <div class="letter-header">
+              <span class="letter-salutation">My Dearest [Her Name],</span>
+            </div>
+            <!-- Typed text populates here from script.js -->
+            <div id="typed-letter-body" class="letter-body"></div>
+            <div id="letter-signature" class="letter-signature hidden">
+              <p>Forever yours,</p>
+              <!-- CUSTOMIZE: Your Name -->
+              <span class="signature-name">[Your Name]</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FINAL SURPRISE SCREEN -->
+    <section id="final-surprise" class="section final-section">
+      <div class="container text-center">
+        <div class="final-glow-orb" aria-hidden="true"></div>
+
+        <blockquote class="final-quote reveal-on-scroll">
+          “No matter how many birthdays come and go, I'll always be grateful that you exist.”
+        </blockquote>
+
+        <button id="final-surprise-btn" class="btn-primary reveal-on-scroll">
+          <span>One Last Thing ❤️</span>
+        </button>
+
+        <!-- Hidden Final Romantic Message Reveal -->
+        <div id="final-message-box" class="final-message-box hidden">
+          <div class="final-message-card">
+            <span class="final-sparkle">✦</span>
+            <!-- CUSTOMIZE: Your final personal message / date night surprise -->
+            <h3>Happy Birthday, My Love</h3>
+            <p>
+              Close your eyes and make a wish tonight—knowing that whatever you dream of, I will always be right beside you cheering you on, holding your hand, and loving you more with every passing year.
+            </p>
+            <p class="final-ps">
+              P.S. Get ready tonight at 8:00 PM—I have one more real-world surprise waiting for you.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
