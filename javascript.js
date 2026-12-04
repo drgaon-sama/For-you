@@ -2,8 +2,8 @@
    CUSTOMIZATION CONFIG — EDIT THESE VALUES TO PERSONALIZE YOUR WEBSITE
    ========================================================================== */
 const CONFIG = {
-  herName: "Aarohi", // <-- Replace with your girlfriend's name
-  yourName: "Aditya", // <-- Replace with your name
+  herName: "Tingu Badmas", // <-- Replace with your girlfriend's name
+  yourName: "Billu Badmas", // <-- Replace with your name
   loveLetterText: `Happy Birthday, my love.
 
 Sometimes I pause and wonder what I did right to have someone as extraordinary as you walk into my life. From our smallest everyday conversations to the quiet moments where words aren't even needed, you have turned ordinary days into my favorite memories.
@@ -24,11 +24,11 @@ const bgMusic = document.getElementById("bg-music");
 const musicToggle = document.getElementById("music-toggle");
 const musicLabel = document.getElementById("music-label");
 
-const herNameDisplay = document.getElementById("Shruti Pathak");
+const herNameDisplay = document.getElementById("her-name-display");
 const envelopeWrapper = document.getElementById("envelope-wrapper");
 const letterPaper = document.getElementById("letter-paper");
 const typedLetterBody = document.getElementById("typed-letter-body");
-const letterSignature = document.getElementById("Billu Badmas");
+const letterSignature = document.getElementById("letter-signature");
 
 const finalSurpriseBtn = document.getElementById("final-surprise-btn");
 const finalMessageBox = document.getElementById("final-message-box");
