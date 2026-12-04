@@ -24,11 +24,11 @@ const bgMusic = document.getElementById("bg-music");
 const musicToggle = document.getElementById("music-toggle");
 const musicLabel = document.getElementById("music-label");
 
-const herNameDisplay = document.getElementById("her-name-display");
+const herNameDisplay = document.getElementById("Shruti Pathak");
 const envelopeWrapper = document.getElementById("envelope-wrapper");
 const letterPaper = document.getElementById("letter-paper");
 const typedLetterBody = document.getElementById("typed-letter-body");
-const letterSignature = document.getElementById("letter-signature");
+const letterSignature = document.getElementById("Billu Badmas");
 
 const finalSurpriseBtn = document.getElementById("final-surprise-btn");
 const finalMessageBox = document.getElementById("final-message-box");
